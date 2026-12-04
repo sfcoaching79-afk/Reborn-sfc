@@ -1,0 +1,1841 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REBORN • Stéphane Franchi Coaching</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            sfc: {
+              bg: '#0E0E13',
+              card: '#17171F',
+              sub: '#20202B',
+              orange: '#FF6B00',
+              amber: '#FF9800',
+              teal: '#2BB3B1'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0E0E13;
+      color: #F5F5F7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .reborn-gradient {
+      background: linear-gradient(135deg, #FF6B00 0%, #FF9800 100%);
+    }
+    .reborn-text-gradient {
+      background: linear-gradient(90deg, #FF6B00 0%, #FFB74D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .reborn-pill-active {
+      background: linear-gradient(135deg, #FF6B00 0%, #FF8F00 100%);
+      box-shadow: 0 10px 25px -6px rgba(255, 107, 0, 0.55);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .card-surface {
+      background: #17171F;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.5rem;
+    }
+    .sub-surface {
+      background: #20202B;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+    }
+    @keyframes oceanPulse {
+      0%, 100% { transform: scale(0.75); box-shadow: 0 0 24px rgba(43, 179, 177, 0.25); }
+      50% { transform: scale(1.12); box-shadow: 0 0 54px rgba(255, 107, 0, 0.45); }
+    }
+    .ocean-breathing {
+      animation: oceanPulse 10s ease-in-out infinite;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== ÉCRAN DE CONNEXION ==================== -->
+  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md card-surface p-6 sm:p-8 shadow-2xl border border-white/10">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-5 max-w-full">
+          <span class="w-2 h-2 rounded-full bg-sfc-orange animate-pulse shrink-0"></span>
+          <span class="text-xs font-extrabold uppercase tracking-wider whitespace-nowrap">
+            <span class="text-white">Stéphane Franchi</span> <span class="text-sfc-orange">Coaching</span>
+          </span>
+        </div>
+        <!-- Photo de profil à la place de REBORN à l'entrée de l'application -->
+        <div class="flex flex-col items-center mb-3">
+          <div id="auth-logo-box" title="Appuie pour choisir ta photo de profil dans ton album" class="relative w-32 h-32 rounded-full bg-[#20202B] shadow-2xl border-2 border-dashed border-sfc-orange flex items-center justify-center overflow-hidden cursor-pointer group hover:scale-[1.02] hover:border-amber-400 transition">
+            <img id="auth-logo-img" alt="Photo de profil" class="hidden w-full h-full object-cover" />
+            <div id="auth-logo-placeholder" class="flex flex-col items-center justify-center text-center px-3">
+              <span class="text-2xl leading-none">📷</span>
+              <span class="text-[11px] font-extrabold text-white leading-tight mt-1.5">Ma photo de profil</span>
+              <span class="text-[9px] text-sfc-orange font-semibold mt-0.5">Choisir dans l'album</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-2">Programme Transformation • Nutrition • Entraînement & Bien-être</p>
+      </div>
+
+      <!-- Onglets Connexion / Créer un compte / Coach -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0E0E13] border border-white/10 mb-6">
+        <button type="button" id="auth-tab-login" class="py-2.5 px-2 rounded-xl text-xs font-bold transition reborn-pill-active cursor-pointer">Connexion</button>
+        <button type="button" id="auth-tab-register" class="py-2.5 px-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">Créer un compte</button>
+        <button type="button" id="auth-tab-admin" class="py-2.5 px-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">Coach Admin</button>
+      </div>
+
+      <!-- Connexion par Mail ou Prénom -->
+      <div id="auth-panel-login" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1.5">Adresse email ou Prénom</label>
+          <input type="text" id="login-id" placeholder="Ex : julie@mail.fr ou Julie" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1.5">Mot de passe</label>
+          <input type="password" id="login-pass" placeholder="••••••" value="REBORN" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+        </div>
+        <button type="button" id="btn-login-submit" class="w-full py-3.5 rounded-2xl reborn-pill-active text-sm font-black uppercase tracking-wider text-white cursor-pointer active:scale-[0.99] transition">
+          Se connecter à mon espace →
+        </button>
+      </div>
+
+      <!-- Créer un compte (Prénom, Nom, Mail, Mot de passe) -->
+      <div id="auth-panel-register" class="space-y-4 hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1.5">Prénom</label>
+            <input type="text" id="reg-fn" placeholder="Ex : Julie" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1.5">Nom</label>
+            <input type="text" id="reg-ln" placeholder="Ex : Dupont" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1.5">Adresse email</label>
+          <input type="email" id="reg-mail" placeholder="julie.dupont@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1.5">Mot de passe</label>
+          <input type="password" id="reg-pw" placeholder="Choisis ton mot de passe" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+        </div>
+        <button type="button" id="btn-register-submit" class="w-full py-3.5 rounded-2xl reborn-pill-active text-sm font-black uppercase tracking-wider text-white cursor-pointer active:scale-[0.99] transition">
+          Créer un compte →
+        </button>
+      </div>
+
+      <!-- Connexion Coach Admin -->
+      <div id="auth-panel-admin" class="space-y-4 hidden">
+        <div class="sub-surface p-3.5 text-xs text-zinc-300 leading-relaxed">
+          Espace Administrateur réservé à <strong class="text-white">Stéphane Franchi</strong> (Code Coach : <span class="text-sfc-orange font-bold">2026</span>).
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-300 mb-1.5">Code d'accès Coach</label>
+          <input type="password" id="admin-pass" placeholder="2026" class="w-full px-4 py-3 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />
+        </div>
+        <button type="button" id="btn-admin-submit" class="w-full py-3.5 rounded-2xl reborn-pill-active text-sm font-black uppercase tracking-wider text-white cursor-pointer active:scale-[0.99] transition">
+          Entrer en mode Coach →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPLICATION PRINCIPALE ==================== -->
+  <div id="main-app" class="hidden flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+
+    <!-- Header aéré -->
+    <header class="flex items-start justify-between gap-4 pb-6 pt-2 border-b border-white/10">
+      <div class="flex flex-col items-start text-left min-w-0">
+        <span class="text-xs sm:text-base font-extrabold uppercase tracking-wider mb-2 whitespace-nowrap">
+          <span class="text-white">Stéphane Franchi</span> <span class="text-sfc-orange">Coaching</span>
+        </span>
+        <div class="flex items-center gap-3.5">
+          <div id="header-logo-box" title="Appuie pour choisir ta photo de profil dans ton album" class="relative w-12 h-12 rounded-full bg-[#20202B] flex items-center justify-center shadow-lg shrink-0 border-2 border-dashed border-sfc-orange/80 overflow-hidden cursor-pointer hover:border-sfc-orange transition">
+            <img id="header-logo-img" alt="Photo de profil" class="hidden w-full h-full object-cover" />
+            <div id="header-logo-placeholder" class="flex flex-col items-center justify-center text-center leading-none">
+              <span class="text-sm">📷</span>
+              <span class="text-[8px] font-extrabold text-zinc-200 mt-0.5">Profil</span>
+            </div>
+          </div>
+          <button type="button" id="btn-brand-home" class="font-black text-2xl leading-none tracking-tight text-white hover:text-sfc-orange transition cursor-pointer">REBORN</button>
+        </div>
+        <p class="text-sm sm:text-base text-zinc-300 font-semibold mt-2.5">
+          Bonjour <strong id="display-member-name" class="text-white font-extrabold">Membre</strong>
+        </p>
+      </div>
+
+      <div class="flex flex-col items-end gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <!-- Bouton réservé au mode Coach Admin pour importer et figer le logo -->
+          <button type="button" id="btn-coach-logo-manager" class="hidden px-3 py-1.5 rounded-xl bg-sfc-orange/20 hover:bg-sfc-orange/30 border border-sfc-orange/50 text-[11px] font-extrabold text-sfc-orange transition cursor-pointer">
+            🖼️ Logo Coach
+          </button>
+          <button type="button" id="btn-top-logout" title="Se déconnecter" aria-label="Se déconnecter" class="w-9 h-9 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 flex items-center justify-center text-red-300 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+        <input type="file" id="coach-logo-file-input" accept="image/*" class="hidden" />
+
+        <div class="relative">
+          <select id="header-quick-menu" aria-label="Menu" class="appearance-none pl-2.5 pr-6 py-1 rounded-lg bg-[#17171F] hover:bg-[#20202B] border border-white/15 text-[11px] font-bold text-zinc-200 focus:border-sfc-orange focus:outline-none cursor-pointer transition w-24">
+            <option value="">☰ Menu</option>
+            <option value="home">Accueil &amp; Besoins</option>
+            <option value="rules">Les règles d'or Reborn</option>
+            <option value="nutrition">Ma nutrition et hydratation</option>
+            <option value="planning">Mon planning</option>
+            <option value="workouts">Mes séances</option>
+          </select>
+          <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[9px] text-sfc-orange">▼</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- LES 4 BOUTONS RACCOURCIS EN BLOC 2x2 -->
+    <nav aria-label="Raccourcis REBORN" class="my-6 flex justify-center">
+      <div class="grid grid-cols-2 gap-3 w-full max-w-2xl">
+        <button type="button" data-nav="rules" class="main-nav-btn flex items-center justify-center px-4 py-3.5 rounded-2xl bg-[#17171F] hover:bg-[#20202B] border-2 border-sfc-orange shadow-[0_0_16px_rgba(255,107,0,0.2)] text-sm sm:text-base font-extrabold text-zinc-100 transition cursor-pointer text-center">
+          Les règles d'or Reborn
+        </button>
+        <button type="button" data-nav="nutrition" class="main-nav-btn flex items-center justify-center px-4 py-3.5 rounded-2xl bg-[#17171F] hover:bg-[#20202B] border-2 border-sfc-orange shadow-[0_0_16px_rgba(255,107,0,0.2)] text-sm sm:text-base font-extrabold text-zinc-100 transition cursor-pointer text-center">
+          Ma nutrition et hydratation
+        </button>
+        <button type="button" data-nav="planning" class="main-nav-btn flex items-center justify-center px-4 py-3.5 rounded-2xl bg-[#17171F] hover:bg-[#20202B] border-2 border-sfc-orange shadow-[0_0_16px_rgba(255,107,0,0.2)] text-sm sm:text-base font-extrabold text-zinc-100 transition cursor-pointer text-center">
+          Mon planning
+        </button>
+        <button type="button" data-nav="workouts" class="main-nav-btn flex items-center justify-center px-4 py-3.5 rounded-2xl bg-[#17171F] hover:bg-[#20202B] border-2 border-sfc-orange shadow-[0_0_16px_rgba(255,107,0,0.2)] text-sm sm:text-base font-extrabold text-zinc-100 transition cursor-pointer text-center">
+          Mes séances
+        </button>
+      </div>
+    </nav>
+
+    <!-- ZONE DE CONTENU CONTINU DÉFILABLE -->
+    <main id="view-container" class="flex-1 pb-14"></main>
+  </div>
+
+  <!-- ==================== MODALE POLYVALENTE ==================== -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl card-surface p-6 max-h-[90vh] overflow-y-auto shadow-2xl border border-white/15">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span id="modal-subtitle" class="text-[11px] font-extrabold uppercase tracking-wider text-sfc-orange">REBORN</span>
+          <h3 id="modal-heading" class="text-xl font-black text-white mt-0.5">Détails</h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="modal-content" class="mt-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmation -->
+  <div id="app-toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-[#20202B] border border-sfc-orange/60 text-xs font-bold text-white shadow-2xl"></div>
+
+  <script>
+    (function () {
+      /* ==================== MÉMOIRE & PERSISTANCE SÉCURISÉE ==================== */
+      var memCache = {};
+      var store = {
+        get: function (k, def) {
+          try {
+            if (Object.prototype.hasOwnProperty.call(memCache, k)) return memCache[k];
+            var raw = window.localStorage ? window.localStorage.getItem(k) : null;
+            if (raw !== null) {
+              var val = JSON.parse(raw);
+              memCache[k] = val;
+              return val;
+            }
+          } catch (e) {}
+          return def;
+        },
+        set: function (k, v) {
+          memCache[k] = v;
+          try {
+            if (window.localStorage) window.localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        }
+      };
+
+      /* ==================== CONTENU PÉDAGOGIQUE & SÉANCES REBORN ==================== */
+      var REBORN_RULES = [
+        { num: '01', title: 'S’hydrater dès le réveil', desc: 'Commence ta journée par 1 à 2 grands verres d’eau et répartis ton hydratation tout au long de la journée.' },
+        { num: '02', title: 'Prioriser les protéines à chaque repas', desc: 'Œufs, volaille, poisson, produits laitiers riches en protéines ou légumineuses pour protéger ta masse musculaire et la satiété.' },
+        { num: '03', title: 'Remplir la moitié de l’assiette de légumes', desc: 'Apport indispensable en fibres, vitamines, minéraux et volume alimentaire à faible densité calorique.' },
+        { num: '04', title: 'Intégrer de bons lipides chaque jour', desc: 'Huile d’olive vierge, avocat, noix, amandes, graines et petits poissons gras pour l’équilibre hormonal.' },
+        { num: '05', title: 'Ajuster les glucides à ton niveau d’activité', desc: 'Privilégie les glucides complexes (riz basmati, patate douce, flocons d’avoine, quinoa, fruits) selon tes séances.' },
+        { num: '06', title: 'Soigner le sommeil et la récupération', desc: 'Vise 7h à 8h de sommeil de qualité : c’est pendant le repos que le corps se transforme et récupère.' },
+        { num: '07', title: 'Apaiser le stress par la respiration', desc: 'Pratique 5 minutes de cohérence cardiaque (5s inspiration / 5s expiration) pour réguler le cortisol.' },
+        { num: '08', title: 'Viser la régularité sur le long terme', desc: 'Ce sont tes habitudes répétées semaine après semaine qui garantissent des résultats durables sans frustration.' }
+      ];
+
+      var ALL_WORKOUTS = [
+        {
+          id: 'echauffement-7min',
+          tag: 'Préparation • 7 min',
+          duration: '7 min',
+          level: 'Tous niveaux',
+          title: 'Échauffement Articulaire & Cardio (7 min)',
+          desc: 'Mise en route progressive des articulations et du système cardiovasculaire avant toute séance.',
+          steps: [
+            '1 min — Mobilité cervicale, épaules, poignets, bassin, genoux et chevilles',
+            '1 min 30 — Montées de genoux dynamiques + talons-fesses',
+            '1 min 30 — Squats poids du corps lents + ouverture de cage thoracique',
+            '1 min 30 — Fentes avant alternées avec rotation du buste',
+            '1 min 30 — Jumping jacks légers + gainage planche haute 30s'
+          ]
+        },
+        {
+          id: 'full-body',
+          tag: 'Renforcement Global',
+          duration: '35 min',
+          level: 'Intermédiaire',
+          title: 'Full Body REBORN',
+          desc: 'Séance complète sollicitant l’ensemble du corps pour tonifier et augmenter la dépense énergétique.',
+          steps: [
+            '4 tours (45s effort / 15s récupération — 1 min repos entre les tours) :',
+            '• Squats contrôlés (descente 3s, remontée dynamique)',
+            '• Pompes classiques ou sur genoux',
+            '• Fentes arrière alternées buste droit',
+            '• Rowing buste penché (haltères, bouteilles ou élastique)',
+            '• Gainage planche avec toucher d’épaules alterné'
+          ]
+        },
+        {
+          id: 'caf',
+          tag: 'Ciblé Bas & Sangle',
+          duration: '30 min',
+          level: 'Tous niveaux',
+          title: 'Cuisses • Abdos • Fessiers (CAF)',
+          desc: 'Travail ciblé sur le bas du corps et la sangle abdominale profonde.',
+          steps: [
+            '4 séries (40s travail / 20s récupération) :',
+            '• Squat sumo pieds ouverts + petits rebonds en bas',
+            '• Hip Thrust (pont fessier au sol avec contraction 2s en haut)',
+            '• Fentes statiques (20s jambe droite / 20s jambe gauche)',
+            '• Crunch inversé + relevé de bassin contrôlé',
+            '• Gainage latéral droit puis gauche (30s par côté)'
+          ]
+        },
+        {
+          id: 'hiit-express',
+          tag: 'Cardio Haute Intensité',
+          duration: '20 min',
+          level: 'Dynamique',
+          title: 'HIIT Express Brûle-Graisses',
+          desc: 'Format court et intense pour stimuler le métabolisme pendant et après la séance.',
+          steps: [
+            '5 tours complets (30s effort max / 15s récupération) :',
+            '• Burpees (avec ou sans saut selon niveau)',
+            '• Mountain Climbers rapides',
+            '• Squats sautés ou squats rapides',
+            '• Patineurs latéraux (Skaters)',
+            '• Planche commando (coudes → mains)'
+          ]
+        },
+        {
+          id: 'cardio-renfo-1',
+          tag: 'Cardio & Tonicité',
+          duration: '30 min',
+          level: 'Niveau 1',
+          title: 'Cardio Renfo — Niveau 1',
+          desc: 'Enchaînement accessible combinant cardio sans impact excessif et renforcement.',
+          steps: [
+            '4 tours (40s effort / 20s récupération) :',
+            '• Marche active genoux hauts sur place',
+            '• Squat + élévation latérale de jambe alternée',
+            '• Pompes inclinées contre mur ou support stable',
+            '• Step-touch rapide avec tirage des bras',
+            '• Gainage ventral sur genoux ou pointes de pieds'
+          ]
+        },
+        {
+          id: 'cardio-renfo-2',
+          tag: 'Cardio & Tonicité',
+          duration: '40 min',
+          level: 'Niveau 2',
+          title: 'Cardio Renfo — Niveau 2',
+          desc: 'Version avancée mêlant mouvements polyarticulaires explosifs et endurance musculaire.',
+          steps: [
+            '5 tours (45s effort / 15s récupération) :',
+            '• Thrusters (squat + développé au-dessus de la tête)',
+            '• Fentes sautées ou fentes dynamiques alternées',
+            '• Burpees + pompe complète au sol',
+            '• Mountain climbers croisés rapides',
+            '• Gainage dynamique + Hollow Body Hold'
+          ]
+        },
+        {
+          id: 'haut-du-corps',
+          tag: 'Posture & Haut',
+          duration: '30 min',
+          level: 'Tous niveaux',
+          title: 'Haut du Corps & Posture',
+          desc: 'Renforcement du dos, des épaules, des pectoraux et des bras pour une posture tonique.',
+          steps: [
+            '4 séries de 12 à 15 répétitions :',
+            '• Pompes prise largeur d’épaules',
+            '• Rowing unilatéral buste penché',
+            '• Élévations latérales + Oiseau arrière d’épaules',
+            '• Dips sur chaise / banc pour les triceps',
+            '• Superman au sol (chaîne postérieure et lombaires)'
+          ]
+        },
+        {
+          id: 'bas-du-corps',
+          tag: 'Force & Galbe',
+          duration: '35 min',
+          level: 'Intermédiaire',
+          title: 'Bas du Corps Complet',
+          desc: 'Séance dédiée aux quadriceps, ischio-jambiers, fessiers et mollets.',
+          steps: [
+            '4 séries (45s effort / 20s récupération) :',
+            '• Squats classiques ou Goblet Squat',
+            '• Soulevé de terre jambes semi-tendues',
+            '• Fentes marchées ou fentes arrière alternées',
+            '• Chaise contre un mur (45s isométrie)',
+            '• Extensions mollets debout (20 répétitions contrôlées)'
+          ]
+        },
+        {
+          id: 'renfo-elastiques',
+          tag: 'Résistance Élastique',
+          duration: '30 min',
+          level: 'Tous niveaux',
+          title: 'Renfo Élastiques Full Body',
+          desc: 'Travail sous tension continue avec bande élastique, idéal à domicile comme en déplacement.',
+          steps: [
+            '4 tours (40s effort / 20s pause) :',
+            '• Tirage horizontal assis avec élastique autour des pieds',
+            '• Squats avec résistance élastique',
+            '• Face Pull (tirage visage pour arrière d’épaules)',
+            '• Marches latérales (Monster Walk) élastique aux genoux',
+            '• Pallof Press anti-rotation pour la taille'
+          ]
+        },
+        {
+          id: 'core-gainage',
+          tag: 'Sangle Abdominale',
+          duration: '20 min',
+          level: 'Tous niveaux',
+          title: 'Core & Gainage Profond',
+          desc: 'Renforcement du transverse, des obliques et des lombaires pour un ventre plat et un dos protégé.',
+          steps: [
+            '4 tours (35s effort / 15s récupération) :',
+            '• Planche avant sur avant-bras (bassin rétroversé)',
+            '• Dead Bug lent (lombaires plaquées au sol)',
+            '• Gainage latéral droit avec élévation de hanche',
+            '• Gainage latéral gauche avec élévation de hanche',
+            '• Bird-Dog (extension bras / jambe opposés)'
+          ]
+        },
+        {
+          id: 'tabata-brule-graisses',
+          tag: 'Métabolique • 20s/10s',
+          duration: '24 min',
+          level: 'Avancé',
+          title: 'Tabata Brûle-Graisses',
+          desc: '4 blocs Tabata de 4 minutes (8 rounds de 20s intenses / 10s repos) pour une dépense maximale.',
+          steps: [
+            'Tabata 1 (4 min) : Squats rapides & Jumping Jacks alternés',
+            'Tabata 2 (4 min) : Pompes & Mountain Climbers alternés',
+            'Tabata 3 (4 min) : Fentes alternées & Patineurs latéraux',
+            'Tabata 4 (4 min) : Burpees & Planche haute'
+          ]
+        },
+        {
+          id: 'stretching-mobilite',
+          tag: 'Récupération Douce',
+          duration: '20 min',
+          level: 'Tous niveaux',
+          title: 'Stretching & Mobilité',
+          desc: 'Détente musculaire, assouplissement articulaire et récupération nerveuse.',
+          steps: [
+            '3 min — Respiration profonde allongée + ouverture thoracique',
+            '4 min — Mobilité de hanches (fente basse du coureur gauche/droite)',
+            '4 min — Étirement doux des ischio-jambiers et du dos',
+            '4 min — Posture de l’enfant + torsion vertébrale au sol',
+            '5 min — Relâchement complet et retour au calme'
+          ]
+        }
+      ];
+
+      var WEEK_DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
+      /* ==================== ÉTAT DE L'APPLICATION ==================== */
+      var membersDB = store.get('sfc_reborn_members', []);
+      var currentUser = store.get('sfc_reborn_session', { loggedIn: false, name: '', isAdmin: false });
+
+      var userProfile = store.get('sfc_reborn_profile', {
+        gender: 'femme',
+        weight: '',
+        height: '',
+        age: '',
+        sessionsPerWeek: '3',
+        goal: 'perte',
+        waterCount: 0,
+        calculated: false,
+        calories: 0,
+        protein: 0,
+        carbs: 0,
+        fats: 0,
+        waterGoalLiters: 0
+      });
+
+      var userWeeklyPlan = store.get('sfc_reborn_weekly_plan', {
+        Lundi: [],
+        Mardi: [],
+        Mercredi: [],
+        Jeudi: [],
+        Vendredi: [],
+        Samedi: [],
+        Dimanche: []
+      });
+
+      var userCustomWorkouts = store.get('sfc_reborn_custom_workouts', []);
+      var lockedCoachLogo = store.get('sfc_reborn_locked_logo', '');
+      var logoTransform = store.get('sfc_reborn_logo_transform', { zoom: 1, x: 0, y: 0 });
+      var currentTab = null;
+      var focusCentralCard = false;
+
+      function applyLockedLogo() {
+        var imgs = [document.getElementById('auth-logo-img'), document.getElementById('header-logo-img')];
+        var placeholders = [document.getElementById('auth-logo-placeholder'), document.getElementById('header-logo-placeholder')];
+        var boxes = [document.getElementById('auth-logo-box'), document.getElementById('header-logo-box')];
+        var z = Number(logoTransform.zoom) || 1;
+        var tx = Number(logoTransform.x) || 0;
+        var ty = Number(logoTransform.y) || 0;
+        if (lockedCoachLogo) {
+          imgs.forEach(function (img) {
+            if (img) {
+              img.src = lockedCoachLogo;
+              img.style.transform = 'translate(' + tx + '%, ' + ty + '%) scale(' + z + ')';
+              img.style.transformOrigin = 'center center';
+              img.classList.remove('hidden');
+            }
+          });
+          placeholders.forEach(function (ph) {
+            if (ph) ph.classList.add('hidden');
+          });
+          boxes.forEach(function (box) {
+            if (box) {
+              box.classList.remove('border-dashed');
+              box.classList.add('border-sfc-orange');
+              box.title = 'Clique pour ajuster l’image au cadre ou changer de photo';
+            }
+          });
+        } else {
+          imgs.forEach(function (img) {
+            if (img) {
+              img.removeAttribute('src');
+              img.style.transform = '';
+              img.classList.add('hidden');
+            }
+          });
+          placeholders.forEach(function (ph) {
+            if (ph) ph.classList.remove('hidden');
+          });
+          boxes.forEach(function (box) {
+            if (box) {
+              box.classList.add('border-dashed');
+              box.title = 'Appuie pour choisir ta photo de profil dans ton album';
+            }
+          });
+        }
+      }
+
+      function openLogoAdjustModal() {
+        if (!lockedCoachLogo) return;
+        var tempZoom = Number(logoTransform.zoom) || 1;
+        var tempX = Number(logoTransform.x) || 0;
+        var tempY = Number(logoTransform.y) || 0;
+
+        var html = '' +
+          '<div class="space-y-4">' +
+            '<p class="text-xs sm:text-sm text-zinc-300 text-center">Glisse l’image directement dans le cercle ou utilise les curseurs pour la centrer et zoomer.</p>' +
+            '<div class="flex justify-center py-2">' +
+              '<div id="adjust-preview-frame" class="relative w-44 h-44 rounded-full bg-[#20202B] border-2 border-sfc-orange shadow-2xl overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none">' +
+                '<img id="adjust-preview-img" src="' + lockedCoachLogo + '" alt="Aperçu" class="w-full h-full object-cover pointer-events-none" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="sub-surface p-4 space-y-3">' +
+              '<div>' +
+                '<div class="flex justify-between text-xs font-bold text-zinc-300 mb-1"><span>Zoom</span><span id="lbl-adj-zoom" class="text-sfc-orange">' + Math.round(tempZoom * 100) + '%</span></div>' +
+                '<input type="range" id="inp-adj-zoom" min="0.5" max="2.5" step="0.02" value="' + tempZoom + '" class="w-full accent-[#FF6B00] cursor-pointer" />' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+                '<div>' +
+                  '<div class="flex justify-between text-xs font-bold text-zinc-300 mb-1"><span>Position horizontale</span><span id="lbl-adj-x" class="text-zinc-400">' + Math.round(tempX) + '%</span></div>' +
+                  '<input type="range" id="inp-adj-x" min="-50" max="50" step="1" value="' + tempX + '" class="w-full accent-[#FF6B00] cursor-pointer" />' +
+                '</div>' +
+                '<div>' +
+                  '<div class="flex justify-between text-xs font-bold text-zinc-300 mb-1"><span>Position verticale</span><span id="lbl-adj-y" class="text-zinc-400">' + Math.round(tempY) + '%</span></div>' +
+                  '<input type="range" id="inp-adj-y" min="-50" max="50" step="1" value="' + tempY + '" class="w-full accent-[#FF6B00] cursor-pointer" />' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+              '<button type="button" id="btn-adj-change-photo" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white cursor-pointer">📷 Changer la photo</button>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" id="btn-adj-reset" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-zinc-300 cursor-pointer">Réinitialiser</button>' +
+                '<button type="button" id="btn-adj-save" class="px-5 py-2.5 rounded-xl reborn-pill-active text-xs font-black uppercase tracking-wider text-white cursor-pointer">Valider ✓</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        openModal('Photo de profil', 'Ajuster l’image au cadre', html);
+
+        var previewFrame = document.getElementById('adjust-preview-frame');
+        var previewImg = document.getElementById('adjust-preview-img');
+        var inpZoom = document.getElementById('inp-adj-zoom');
+        var inpX = document.getElementById('inp-adj-x');
+        var inpY = document.getElementById('inp-adj-y');
+        var lblZoom = document.getElementById('lbl-adj-zoom');
+        var lblX = document.getElementById('lbl-adj-x');
+        var lblY = document.getElementById('lbl-adj-y');
+
+        function syncPreview() {
+          previewImg.style.transform = 'translate(' + tempX + '%, ' + tempY + '%) scale(' + tempZoom + ')';
+          inpZoom.value = String(tempZoom);
+          inpX.value = String(Math.round(tempX));
+          inpY.value = String(Math.round(tempY));
+          lblZoom.textContent = Math.round(tempZoom * 100) + '%';
+          lblX.textContent = Math.round(tempX) + '%';
+          lblY.textContent = Math.round(tempY) + '%';
+        }
+        syncPreview();
+
+        inpZoom.addEventListener('input', function () {
+          tempZoom = parseFloat(inpZoom.value) || 1;
+          syncPreview();
+        });
+        inpX.addEventListener('input', function () {
+          tempX = parseFloat(inpX.value) || 0;
+          syncPreview();
+        });
+        inpY.addEventListener('input', function () {
+          tempY = parseFloat(inpY.value) || 0;
+          syncPreview();
+        });
+
+        var dragging = false;
+        var startClientX = 0;
+        var startClientY = 0;
+        var startX = 0;
+        var startY = 0;
+
+        function onPointerDown(clientX, clientY) {
+          dragging = true;
+          startClientX = clientX;
+          startClientY = clientY;
+          startX = tempX;
+          startY = tempY;
+        }
+        function onPointerMove(clientX, clientY) {
+          if (!dragging) return;
+          var dxPct = ((clientX - startClientX) / 176) * 100;
+          var dyPct = ((clientY - startClientY) / 176) * 100;
+          tempX = Math.max(-50, Math.min(50, startX + dxPct));
+          tempY = Math.max(-50, Math.min(50, startY + dyPct));
+          syncPreview();
+        }
+        function onPointerUp() {
+          dragging = false;
+        }
+
+        previewFrame.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          onPointerDown(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', function (e) {
+          onPointerMove(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseup', onPointerUp);
+
+        previewFrame.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches[0]) {
+            onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        previewFrame.addEventListener('touchmove', function (e) {
+          if (dragging && e.touches && e.touches[0]) {
+            e.preventDefault();
+            onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+        previewFrame.addEventListener('touchend', onPointerUp);
+
+        document.getElementById('btn-adj-reset').addEventListener('click', function () {
+          tempZoom = 1;
+          tempX = 0;
+          tempY = 0;
+          syncPreview();
+        });
+
+        document.getElementById('btn-adj-change-photo').addEventListener('click', function () {
+          closeModal();
+          var fi = document.getElementById('coach-logo-file-input');
+          if (fi) fi.click();
+        });
+
+        document.getElementById('btn-adj-save').addEventListener('click', function () {
+          logoTransform = { zoom: tempZoom, x: Math.round(tempX * 10) / 10, y: Math.round(tempY * 10) / 10 };
+          store.set('sfc_reborn_logo_transform', logoTransform);
+          applyLockedLogo();
+          closeModal();
+          showToast('Cadrage de ta photo enregistré !');
+        });
+      }
+
+      /* ==================== HELPERS UI ==================== */
+      function showToast(msg) {
+        var toast = document.getElementById('app-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+
+      function openModal(subtitle, title, htmlContent) {
+        document.getElementById('modal-subtitle').textContent = subtitle;
+        document.getElementById('modal-heading').textContent = title;
+        document.getElementById('modal-content').innerHTML = htmlContent;
+        document.getElementById('app-modal').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('app-modal').classList.add('hidden');
+      }
+
+      /* ==================== CALCUL SCIENTIFIQUE DES BESOINS ==================== */
+      function computeProfileNeeds() {
+        var w = parseFloat(userProfile.weight);
+        var h = parseFloat(userProfile.height);
+        var a = parseFloat(userProfile.age);
+        var sess = parseInt(userProfile.sessionsPerWeek, 10) || 3;
+
+        if (!w || !h || !a || w <= 25 || h <= 90 || a <= 10) {
+          userProfile.calculated = false;
+          store.set('sfc_reborn_profile', userProfile);
+          return false;
+        }
+
+        // Équation de Mifflin-St Jeor
+        var bmr = userProfile.gender === 'homme'
+          ? (10 * w) + (6.25 * h) - (5 * a) + 5
+          : (10 * w) + (6.25 * h) - (5 * a) - 161;
+
+        var activityFactor = 1.25;
+        if (sess === 1) activityFactor = 1.32;
+        else if (sess === 2) activityFactor = 1.40;
+        else if (sess === 3) activityFactor = 1.48;
+        else if (sess === 4) activityFactor = 1.56;
+        else if (sess === 5) activityFactor = 1.65;
+        else if (sess >= 6) activityFactor = 1.75;
+
+        var tdee = Math.round(bmr * activityFactor);
+        var targetCal = tdee;
+        var protPerKg = 1.8;
+
+        if (userProfile.goal === 'perte') {
+          targetCal = Math.max(1200, Math.round(tdee * 0.82));
+          protPerKg = 2.0;
+        } else if (userProfile.goal === 'masse') {
+          targetCal = Math.round(tdee * 1.12);
+          protPerKg = 2.0;
+        } else if (userProfile.goal === 'endurance') {
+          targetCal = Math.round(tdee * 1.08);
+          protPerKg = 1.7;
+        } else {
+          targetCal = tdee;
+          protPerKg = 1.8;
+        }
+
+        var proteinG = Math.round(w * protPerKg);
+        var fatsG = Math.round(w * 0.9);
+        var remainingCal = Math.max(200, targetCal - (proteinG * 4) - (fatsG * 9));
+        var carbsG = Math.round(remainingCal / 4);
+        var waterLiters = Math.round(((w * 0.033) + (sess * 0.07)) * 10) / 10;
+
+        userProfile.calculated = true;
+        userProfile.calories = targetCal;
+        userProfile.protein = proteinG;
+        userProfile.carbs = carbsG;
+        userProfile.fats = fatsG;
+        userProfile.waterGoalLiters = waterLiters;
+
+        store.set('sfc_reborn_profile', userProfile);
+        return true;
+      }
+
+      function getGoalLabel(goalKey) {
+        if (goalKey === 'perte') return 'Perte de poids & affinement';
+        if (goalKey === 'masse') return 'Prise de muscle & tonicité';
+        if (goalKey === 'endurance') return 'Endurance & performance cardio';
+        return 'Maintien, forme & énergie';
+      }
+
+      /* ==================== RENDU DES 5 SECTIONS EN FLUX CONTINU ==================== */
+      function renderWelcomeDashboard() {
+        var c = userProfile.calculated;
+        var calTxt = c ? userProfile.calories + ' kcal' : 'À définir';
+        var protTxt = c ? userProfile.protein + ' g' : 'À définir';
+        var carbTxt = c ? userProfile.carbs + ' g' : 'À définir';
+        var fatTxt = c ? userProfile.fats + ' g' : 'À définir';
+        var waterTxt = c ? userProfile.waterGoalLiters.toFixed(1) + ' L / jour' : 'À définir';
+
+        return '' +
+          '<section id="section-home" class="scroll-mt-6 space-y-6">' +
+            '<div id="central-profile-card" class="card-surface p-6 sm:p-8 shadow-xl ' + (focusCentralCard ? 'ring-2 ring-sfc-orange' : '') + '">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">' +
+                '<div>' +
+                  '<span class="inline-block px-3 py-1 rounded-full bg-sfc-orange/15 text-sfc-orange text-[11px] font-extrabold uppercase tracking-wider">Profil Centralisé • Synchronisation Totale</span>' +
+                  '<h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Mes Besoins &amp; Objectif</h2>' +
+                  '<p class="text-xs sm:text-sm text-zinc-400 mt-1">Renseigne tes paramètres une seule fois : tes calories, tes macros, ton hydratation et ton programme s’adaptent automatiquement.</p>' +
+                '</div>' +
+                '<div class="sub-surface px-4 py-3 text-right shrink-0">' +
+                  '<p class="text-[11px] text-zinc-400 uppercase font-bold">Objectif actif</p>' +
+                  '<p class="text-sm font-black text-sfc-orange mt-0.5">' + getGoalLabel(userProfile.goal) + '</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">' +
+                '<div>' +
+                  '<label class="block text-[11px] font-bold text-zinc-400 mb-1">Sexe</label>' +
+                  '<select id="prof-gender" class="w-full px-3 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white font-semibold focus:border-sfc-orange focus:outline-none">' +
+                    '<option value="femme" ' + (userProfile.gender === 'femme' ? 'selected' : '') + '>Femme</option>' +
+                    '<option value="homme" ' + (userProfile.gender === 'homme' ? 'selected' : '') + '>Homme</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[11px] font-bold text-zinc-400 mb-1">Poids (kg)</label>' +
+                  '<input type="number" id="prof-weight" placeholder="Ex : 68" value="' + (userProfile.weight || '') + '" class="w-full px-3 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white font-semibold focus:border-sfc-orange focus:outline-none" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[11px] font-bold text-zinc-400 mb-1">Taille (cm)</label>' +
+                  '<input type="number" id="prof-height" placeholder="Ex : 168" value="' + (userProfile.height || '') + '" class="w-full px-3 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white font-semibold focus:border-sfc-orange focus:outline-none" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[11px] font-bold text-zinc-400 mb-1">Âge (ans)</label>' +
+                  '<input type="number" id="prof-age" placeholder="Ex : 36" value="' + (userProfile.age || '') + '" class="w-full px-3 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white font-semibold focus:border-sfc-orange focus:outline-none" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[11px] font-bold text-zinc-400 mb-1">Séances / sem.</label>' +
+                  '<select id="prof-sessions" class="w-full px-3 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white font-semibold focus:border-sfc-orange focus:outline-none">' +
+                    '<option value="1" ' + (userProfile.sessionsPerWeek === '1' ? 'selected' : '') + '>1 séance</option>' +
+                    '<option value="2" ' + (userProfile.sessionsPerWeek === '2' ? 'selected' : '') + '>2 séances</option>' +
+                    '<option value="3" ' + (userProfile.sessionsPerWeek === '3' ? 'selected' : '') + '>3 séances</option>' +
+                    '<option value="4" ' + (userProfile.sessionsPerWeek === '4' ? 'selected' : '') + '>4 séances</option>' +
+                    '<option value="5" ' + (userProfile.sessionsPerWeek === '5' ? 'selected' : '') + '>5 séances</option>' +
+                    '<option value="6" ' + (userProfile.sessionsPerWeek === '6' ? 'selected' : '') + '>6 séances</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div>' +
+                  '<label class="block text-[11px] font-bold text-zinc-400 mb-1">Objectif</label>' +
+                  '<select id="prof-goal" class="w-full px-3 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white font-semibold focus:border-sfc-orange focus:outline-none">' +
+                    '<option value="perte" ' + (userProfile.goal === 'perte' ? 'selected' : '') + '>Perte de poids</option>' +
+                    '<option value="maintien" ' + (userProfile.goal === 'maintien' ? 'selected' : '') + '>Maintien &amp; forme</option>' +
+                    '<option value="masse" ' + (userProfile.goal === 'masse' ? 'selected' : '') + '>Prise de muscle</option>' +
+                    '<option value="endurance" ' + (userProfile.goal === 'endurance' ? 'selected' : '') + '>Endurance</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="mt-5 flex flex-wrap items-center justify-between gap-4">' +
+                '<button type="button" id="btn-save-profile" class="px-6 py-3 rounded-2xl reborn-pill-active text-sm font-black uppercase tracking-wider text-white cursor-pointer active:scale-[0.99] transition">' +
+                  'Calculer &amp; Synchroniser mes besoins ✓' +
+                '</button>' +
+                '<p class="text-xs text-zinc-400">Hydratation conseillée : <strong class="text-sfc-teal">' + waterTxt + '</strong></p>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-white/10">' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Calories</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-sfc-orange mt-1">' + calTxt + '</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Protéines</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-white mt-1">' + protTxt + '</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Glucides</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-white mt-1">' + carbTxt + '</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Lipides</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-white mt-1">' + fatTxt + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderRulesTab() {
+        var cards = REBORN_RULES.map(function (r, idx) {
+          return '' +
+            '<article class="card-surface p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-sfc-orange/50 transition">' +
+              '<div>' +
+                '<div class="flex items-center gap-3 mb-3">' +
+                  '<span class="w-9 h-9 rounded-xl reborn-gradient flex items-center justify-center text-xs font-black text-white shadow">' + r.num + '</span>' +
+                  '<h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">' + r.title + '</h3>' +
+                '</div>' +
+                '<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">' + r.desc + '</p>' +
+              '</div>' +
+              '<div class="pt-3 border-t border-white/10 flex justify-end">' +
+                '<button type="button" data-rule-detail="' + idx + '" class="px-3.5 py-2 rounded-xl bg-sfc-orange/15 hover:bg-sfc-orange/25 border border-sfc-orange/40 text-xs font-extrabold text-sfc-orange transition cursor-pointer">' +
+                  'En savoir plus →' +
+                '</button>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+
+        return '' +
+          '<section id="section-rules" class="scroll-mt-6 space-y-6 pt-6 border-t border-white/10">' +
+            '<div class="card-surface p-6 sm:p-7">' +
+              '<span class="text-xs font-extrabold uppercase tracking-wider text-sfc-orange">Les Fondations REBORN</span>' +
+              '<h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Les 8 Règles d’Or REBORN</h2>' +
+              '<p class="text-xs sm:text-sm text-zinc-400 mt-1.5">Clique sur « En savoir plus » dans chaque règle pour obtenir tes repères personnalisés selon ton poids, ta taille et tes séances.</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cards + '</div>' +
+          '</section>';
+      }
+
+      function renderNutritionTab() {
+        var c = userProfile.calculated;
+        var waterL = c ? userProfile.waterGoalLiters : 2.0;
+        var glassesGoal = Math.max(6, Math.round((waterL * 1000) / 250));
+        var currentGlasses = userProfile.waterCount || 0;
+        var pctWater = Math.min(100, Math.round((currentGlasses / glassesGoal) * 100));
+
+        return '' +
+          '<section id="section-nutrition" class="scroll-mt-6 space-y-6 pt-6 border-t border-white/10">' +
+            '<div class="card-surface p-6 sm:p-7">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">' +
+                '<div>' +
+                  '<span class="text-xs font-extrabold uppercase tracking-wider text-sfc-orange">Équilibre &amp; Vitalité</span>' +
+                  '<h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Ma Nutrition &amp; Hydratation</h2>' +
+                  '<p class="text-xs sm:text-sm text-zinc-400 mt-1">Tes apports quotidiens personnalisés et ton suivi d’hydratation en direct.</p>' +
+                '</div>' +
+                '<button type="button" id="btn-nutri-edit-profile" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-extrabold text-white cursor-pointer shrink-0">' +
+                  'Ajuster mon profil ↑' +
+                '</button>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Calories</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-sfc-orange mt-1">' + (c ? userProfile.calories + ' kcal' : 'À définir') + '</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Protéines</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-white mt-1">' + (c ? userProfile.protein + ' g' : 'À définir') + '</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Glucides</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-white mt-1">' + (c ? userProfile.carbs + ' g' : 'À définir') + '</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4 text-center">' +
+                  '<p class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Lipides</p>' +
+                  '<p class="text-xl sm:text-2xl font-black text-white mt-1">' + (c ? userProfile.fats + ' g' : 'À définir') + '</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="sub-surface p-5 mt-6">' +
+                '<div class="flex flex-wrap items-center justify-between gap-3 mb-3">' +
+                  '<div>' +
+                    '<h3 class="text-base font-extrabold text-white">💧 Suivi d’Hydratation Quotidien</h3>' +
+                    '<p class="text-xs text-zinc-400">Objectif recommandé : <strong class="text-sfc-teal">' + waterL.toFixed(1) + ' L</strong> (' + glassesGoal + ' verres de 250 ml)</p>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-2">' +
+                    '<button type="button" id="btn-water-minus" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black cursor-pointer">−</button>' +
+                    '<span class="px-3 py-1.5 rounded-xl bg-[#0E0E13] text-xs font-black text-sfc-teal">' + currentGlasses + ' / ' + glassesGoal + ' verres (' + (currentGlasses * 0.25).toFixed(2) + ' L)</span>' +
+                    '<button type="button" id="btn-water-plus" class="w-9 h-9 rounded-xl reborn-gradient text-white font-black cursor-pointer">+</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="w-full h-3 rounded-full bg-[#0E0E13] overflow-hidden">' +
+                  '<div class="h-full bg-gradient-to-r from-sfc-teal to-sfc-orange transition-all duration-300" style="width:' + pctWater + '%"></div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">' +
+                '<div class="sub-surface p-4">' +
+                  '<span class="text-[11px] font-extrabold uppercase text-sfc-orange">Petit-déjeuner</span>' +
+                  '<h4 class="text-sm font-extrabold text-white mt-1">Énergie &amp; Satiété</h4>' +
+                  '<p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">2 à 3 œufs ou fromage blanc riche en protéines + flocons d’avoine ou pain complet + 1 fruit frais + grand verre d’eau.</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4">' +
+                  '<span class="text-[11px] font-extrabold uppercase text-sfc-orange">Déjeuner</span>' +
+                  '<h4 class="text-sm font-extrabold text-white mt-1">Assiette Équilibrée REBORN</h4>' +
+                  '<p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">1/2 assiette de légumes variés + 1 portion de protéines maigres (130-180g) + féculents complets + 1 c. à soupe d’huile d’olive.</p>' +
+                '</div>' +
+                '<div class="sub-surface p-4">' +
+                  '<span class="text-[11px] font-extrabold uppercase text-sfc-orange">Dîner</span>' +
+                  '<h4 class="text-sm font-extrabold text-white mt-1">Récupération &amp; Sommeil</h4>' +
+                  '<p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">Légumes cuits digestes + poisson, volaille ou omelette + portion modérée de glucides selon ton entraînement du jour.</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderPlanningTab() {
+        var totalPlanned = 0;
+        WEEK_DAYS.forEach(function (d) {
+          totalPlanned += (userWeeklyPlan[d] || []).length;
+        });
+
+        var daysHtml = WEEK_DAYS.map(function (day) {
+          var items = userWeeklyPlan[day] || [];
+          var list = items.length
+            ? items.map(function (item, idx) {
+                return '' +
+                  '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#0E0E13] border border-white/10 text-xs">' +
+                    '<span class="font-bold text-white truncate">' + item.title + '</span>' +
+                    '<button type="button" data-del-plan-day="' + day + '" data-del-plan-idx="' + idx + '" class="text-red-400 hover:text-red-300 font-bold shrink-0 cursor-pointer">✕</button>' +
+                  '</div>';
+              }).join('')
+            : '<p class="text-xs text-zinc-500 italic">Repos actif / marche 30 min</p>';
+
+          return '' +
+            '<div class="sub-surface p-4 flex flex-col justify-between gap-3">' +
+              '<div>' +
+                '<div class="flex items-center justify-between mb-2">' +
+                  '<h3 class="text-sm font-black text-white">' + day + '</h3>' +
+                  '<span class="text-[11px] font-bold text-sfc-orange">' + items.length + ' séance(s)</span>' +
+                '</div>' +
+                '<div class="space-y-1.5">' + list + '</div>' +
+              '</div>' +
+              '<button type="button" data-open-program-day="' + day + '" class="w-full py-2 rounded-xl bg-white/5 hover:bg-sfc-orange/20 border border-white/10 hover:border-sfc-orange/50 text-xs font-bold text-zinc-200 hover:text-sfc-orange transition cursor-pointer">' +
+                '+ Planifier' +
+              '</button>' +
+            '</div>';
+        }).join('');
+
+        return '' +
+          '<section id="section-planning" class="scroll-mt-6 space-y-6 pt-6 border-t border-white/10">' +
+            '<div class="card-surface p-6 sm:p-7">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">' +
+                '<div>' +
+                  '<span class="text-xs font-extrabold uppercase tracking-wider text-sfc-orange">Organisation Hebdomadaire</span>' +
+                  '<h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Mon Planning de la Semaine</h2>' +
+                  '<p class="text-xs sm:text-sm text-zinc-400 mt-1">Objectif profil : <strong class="text-white">' + userProfile.sessionsPerWeek + ' séance(s)/semaine</strong> • Planifiées actuellement : <strong class="text-sfc-orange">' + totalPlanned + '</strong></p>' +
+                '</div>' +
+                '<button type="button" id="btn-open-full-program" class="px-5 py-3 rounded-2xl reborn-pill-active text-xs sm:text-sm font-black uppercase tracking-wider text-white cursor-pointer shrink-0">' +
+                  'Mon programme personnalisé' +
+                '</button>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">' + daysHtml + '</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderWorkoutsTab() {
+        var combinedWorkouts = ALL_WORKOUTS.concat(userCustomWorkouts);
+        var workoutCards = combinedWorkouts.map(function (w, idx) {
+          return '' +
+            '<article class="card-surface p-5 flex flex-col justify-between gap-4 hover:border-sfc-orange/50 transition">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-2">' +
+                  '<span class="px-2.5 py-1 rounded-lg bg-sfc-orange/15 text-sfc-orange text-[11px] font-extrabold">' + w.tag + '</span>' +
+                  '<span class="text-[11px] font-bold text-zinc-400">' + w.duration + ' • ' + w.level + '</span>' +
+                '</div>' +
+                '<h3 class="text-base font-extrabold text-white">' + w.title + '</h3>' +
+                '<p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">' + w.desc + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 pt-3 border-t border-white/10">' +
+                '<button type="button" data-view-workout="' + idx + '" class="flex-1 py-2.5 rounded-xl reborn-gradient text-xs font-black text-white cursor-pointer">' +
+                  'Démarrer la séance' +
+                '</button>' +
+                '<button type="button" data-plan-workout-idx="' + idx + '" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-zinc-200 cursor-pointer" title="Ajouter au planning">' +
+                  '+ Planning' +
+                '</button>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+
+        return '' +
+          '<section id="section-workouts" class="scroll-mt-6 space-y-6 pt-6 border-t border-white/10">' +
+            '<!-- Module Cohérence Cardiaque Guidée au son des vagues -->' +
+            '<div class="card-surface p-6 sm:p-7 border border-sfc-teal/30">' +
+              '<div class="flex flex-col md:flex-row items-center justify-between gap-6">' +
+                '<div class="space-y-2 text-center md:text-left max-w-xl">' +
+                  '<span class="inline-block px-3 py-1 rounded-full bg-sfc-teal/15 text-sfc-teal text-[11px] font-extrabold uppercase tracking-wider">Récupération &amp; Gestion du Stress</span>' +
+                  '<h2 class="text-2xl font-black text-white">Cohérence Cardiaque Guidée (5 min)</h2>' +
+                  '<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">Inspire 5 secondes puis expire 5 secondes au rythme des vagues pour apaiser immédiatement ton système nerveux.</p>' +
+                  '<div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">' +
+                    '<button type="button" id="btn-coherence-toggle" class="px-5 py-3 rounded-2xl bg-sfc-teal hover:opacity-90 text-xs sm:text-sm font-black uppercase tracking-wider text-zinc-950 cursor-pointer transition">' +
+                      '▶ Lancer la séance (5:00)' +
+                    '</button>' +
+                    '<button type="button" id="btn-wave-sound-toggle" class="px-4 py-3 rounded-2xl bg-[#20202B] hover:bg-white/10 border border-sfc-teal/40 text-xs sm:text-sm font-extrabold text-sfc-teal cursor-pointer transition">' +
+                      '🌊 Son des vagues : ON' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex flex-col items-center justify-center shrink-0">' +
+                  '<div id="coherence-circle" class="w-36 h-36 rounded-full bg-gradient-to-br from-sfc-teal/30 to-sfc-orange/30 border-2 border-sfc-teal flex flex-col items-center justify-center text-center p-3 transition-transform duration-1000">' +
+                    '<span id="coherence-phase" class="text-sm font-black text-white">Prêt</span>' +
+                    '<span id="coherence-timer" class="text-xs font-bold text-sfc-teal mt-1">05:00</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Catalogue des Séances & Création Sur-Mesure -->' +
+            '<div class="card-surface p-6 sm:p-7">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">' +
+                '<div>' +
+                  '<span class="text-xs font-extrabold uppercase tracking-wider text-sfc-orange">Entraînement REBORN</span>' +
+                  '<h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Mes Séances</h2>' +
+                  '<p class="text-xs sm:text-sm text-zinc-400 mt-1">Toutes les séances guidées REBORN ainsi que tes séances personnalisées.</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-2">' +
+                  '<button type="button" id="btn-create-custom-workout" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white cursor-pointer">' +
+                    '+ Créer une séance' +
+                  '</button>' +
+                  '<button type="button" id="btn-workouts-program-modal" class="px-4 py-2.5 rounded-xl reborn-pill-active text-xs font-black text-white cursor-pointer">' +
+                    'Mon programme personnalisé' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">' + workoutCards + '</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      /* ==================== MODALE EN SAVOIR PLUS : 8 RÈGLES D'OR ==================== */
+      function openRuleDetailModal(ruleIdx) {
+        var r = REBORN_RULES[ruleIdx];
+        if (!r) return;
+        var hasProf = userProfile.calculated;
+        var w = parseFloat(userProfile.weight) || 70;
+        var sess = parseInt(userProfile.sessionsPerWeek, 10) || 3;
+        var goal = userProfile.goal;
+
+        var personalizedTip = '';
+        var practicalTips = [];
+
+        if (ruleIdx === 0) {
+          var waterTarget = hasProf ? userProfile.waterGoalLiters.toFixed(1) + ' L' : ((w * 0.033) + (sess * 0.07)).toFixed(1) + ' L';
+          personalizedTip = 'Pour ton gabarit (' + (userProfile.weight || '~70') + ' kg) et tes ' + sess + ' séance(s)/semaine, ton objectif quotidien optimal est de <strong>' + waterTarget + ' d’eau</strong>, dont 400 à 500 ml dès le réveil et +500 ml autour de chaque entraînement.';
+          practicalTips = [
+            'Prépare une carafe ou gourde graduée dès le matin pour visualiser ta progression.',
+            'Bois 1 grand verre d’eau 15 minutes avant chaque repas pour soutenir la digestion et la satiété.',
+            'En cas de séance intense ou de chaleur, ajoute une pincée de sel marin ou du citron pressé.'
+          ];
+        } else if (ruleIdx === 1) {
+          var protTarget = hasProf ? userProfile.protein + ' g' : Math.round(w * 1.9) + ' g';
+          var perMeal = Math.round((hasProf ? userProfile.protein : w * 1.9) / 3);
+          personalizedTip = 'Ton besoin quotidien estimé est de <strong>' + protTarget + ' de protéines par jour</strong>, soit environ <strong>' + perMeal + ' g par repas principal</strong> pour préserver tes muscles et maintenir un métabolisme actif.';
+          practicalTips = [
+            'Repère visuel simple : une portion de la taille et l’épaisseur de la paume de ta main = ~25 à 30 g de protéines.',
+            'Intègre une source protéique dès le petit-déjeuner (œufs, skyr, fromage blanc, whey ou tofu soyeux) pour éviter les fringales de 11h.',
+            'Varie les sources animales et végétales tout au long de la semaine.'
+          ];
+        } else if (ruleIdx === 2) {
+          personalizedTip = 'Avec ton objectif de <strong>' + getGoalLabel(goal) + '</strong>, remplir la moitié de ton assiette en légumes crus et cuits apporte volume, fibres prébiotiques et micronutriments sans alourdir ton bilan calorique.';
+          practicalTips = [
+            'Commence toujours ton repas par les crudités ou légumes pour ralentir l’absorption des glucides.',
+            'Privilégie les légumes de saison, surgelés nature ou vapeur douce pour conserver vitamines et minéraux.',
+            'Assaisonne avec des herbes aromatiques, épices, citron ou vinaigre de cidre.'
+          ];
+        } else if (ruleIdx === 3) {
+          var fatTarget = hasProf ? userProfile.fats + ' g' : Math.round(w * 0.9) + ' g';
+          personalizedTip = 'Ton repère quotidien est d’environ <strong>' + fatTarget + ' de bons lipides par jour</strong>, essentiels à tes hormones, ton cerveau et l’absorption des vitamines A, D, E et K.';
+          practicalTips = [
+            '1 cuillère à soupe d’huile d’olive vierge ou de colza par repas principal (~10 g de lipides).',
+            'Une petite poignée d’amandes ou de noix (20 g) en collation l’après-midi.',
+            'Consomme des petits poissons gras (sardines, maquereaux, saumon) 2 fois par semaine pour les Oméga-3.'
+          ];
+        } else if (ruleIdx === 4) {
+          var carbTarget = hasProf ? userProfile.carbs + ' g' : Math.round(w * 2.5) + ' g';
+          personalizedTip = 'Ton allocation glucidique quotidienne est calibrée à <strong>' + carbTarget + ' de glucides</strong> pour alimenter tes ' + sess + ' séance(s) hebdomadaire(s) tout en respectant ton objectif (' + getGoalLabel(goal) + ').';
+          practicalTips = [
+            'Concentre la majorité de tes glucides autour de tes entraînements (repas précédent et repas suivant).',
+            'Choisis des index glycémiques bas à modérés : riz basmati, patate douce, quinoa, sarrasin, légumineuses.',
+            'Les jours sans sport, réduis légèrement la portion de féculents au dîner au profit des légumes.'
+          ];
+        } else if (ruleIdx === 5) {
+          personalizedTip = 'Avec <strong>' + sess + ' séance(s) par semaine</strong>, ton système nerveux et tes fibres musculaires ont besoin de cycles complets de sommeil profond (7h30 à 8h30) pour régénérer les tissus et réguler la leptine (hormone de satiété).';
+          practicalTips = [
+            'Coupe les écrans lumineux 30 à 45 minutes avant le coucher.',
+            'Garde ta chambre fraîche (18-19°C) et la plus sombre possible.',
+            'Évite la caféine après 14h00 pour préserver la qualité du sommeil profond.'
+          ];
+        } else if (ruleIdx === 6) {
+          personalizedTip = 'Un stress chronique élève le cortisol, favorisant la rétention d’eau et le stockage abdominal. <strong>5 minutes de cohérence cardiaque</strong> (disponible dans l’onglet Mes Séances) réduisent immédiatement cette charge nerveuse.';
+          practicalTips = [
+            'Pratique 1 session le matin avant de démarrer ta journée et 1 session en fin d’après-midi.',
+            'Inspire profondément par le nez pendant 5 secondes, puis expire lentement par la bouche pendant 5 secondes.',
+            'Utilise le lecteur sonore des vagues intégré dans Mes Séances pour t’accompagner.'
+          ];
+        } else {
+          personalizedTip = 'La régularité bat toujours l’intensité ponctuelle : tenir <strong>85 à 90 % de tes repères REBORN</strong> semaine après semaine transforme durablement ta silhouette et ton énergie sans effet yo-yo.';
+          practicalTips = [
+            'Planifie tes ' + sess + ' séances dès le dimanche soir dans ton onglet Mon Planning.',
+            'Ne culpabilise jamais après un repas plaisir : reprends simplement ton cadre REBORN dès le repas suivant.',
+            'Mesure tes progrès sur l’énergie, le sommeil, les mensurations et tes performances en séance.'
+          ];
+        }
+
+        var ctaProfileHtml = !hasProf
+          ? '<div class="p-3.5 rounded-xl bg-sfc-orange/15 border border-sfc-orange/40 flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="text-xs text-zinc-200">Complète ton profil (poids, taille, âge) pour affiner encore ces valeurs.</span>' +
+              '<button type="button" id="modal-go-profile-btn" class="px-3 py-1.5 rounded-lg reborn-gradient text-xs font-black text-white cursor-pointer">Compléter mon profil</button>' +
+            '</div>'
+          : '';
+
+        var html = '' +
+          '<div class="space-y-4">' +
+            '<div class="sub-surface p-4">' +
+              '<h4 class="text-xs font-extrabold uppercase tracking-wider text-sfc-orange mb-1.5">1. Pourquoi cette règle est essentielle</h4>' +
+              '<p class="text-sm text-zinc-200 leading-relaxed">' + r.desc + '</p>' +
+            '</div>' +
+            '<div class="sub-surface p-4 border border-sfc-orange/30">' +
+              '<h4 class="text-xs font-extrabold uppercase tracking-wider text-sfc-orange mb-1.5">2. Optimisation selon ton profil REBORN</h4>' +
+              '<p class="text-sm text-zinc-200 leading-relaxed">' + personalizedTip + '</p>' +
+            '</div>' +
+            '<div class="sub-surface p-4">' +
+              '<h4 class="text-xs font-extrabold uppercase tracking-wider text-sfc-teal mb-2">3. Conseils pratiques d’application</h4>' +
+              '<ul class="space-y-2 text-xs sm:text-sm text-zinc-300">' +
+                practicalTips.map(function (t) { return '<li class="flex items-start gap-2"><span class="text-sfc-orange font-black">•</span><span>' + t + '</span></li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
+            ctaProfileHtml +
+          '</div>';
+
+        openModal('Règle d’Or #' + r.num, r.title, html);
+
+        var goProfBtn = document.getElementById('modal-go-profile-btn');
+        if (goProfBtn) {
+          goProfBtn.addEventListener('click', function () {
+            closeModal();
+            scrollToSection('home');
+          });
+        }
+      }
+
+      /* ==================== MODALE PROGRAMME HEBDOMADAIRE ==================== */
+      function openProgramWeekModal(preselectedDay) {
+        var combinedWorkouts = ALL_WORKOUTS.concat(userCustomWorkouts);
+        var dayOptions = WEEK_DAYS.map(function (d) {
+          return '<option value="' + d + '" ' + (d === preselectedDay ? 'selected' : '') + '>' + d + '</option>';
+        }).join('');
+        var workoutOptions = combinedWorkouts.map(function (w, i) {
+          return '<option value="' + i + '">' + w.title + ' (' + w.duration + ')</option>';
+        }).join('');
+
+        var html = '' +
+          '<div class="space-y-4">' +
+            '<p class="text-xs sm:text-sm text-zinc-300">Choisis un jour de la semaine et la séance REBORN à intégrer dans ton planning personnalisé.</p>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              '<div>' +
+                '<label class="block text-xs font-bold text-zinc-300 mb-1.5">Jour de la semaine</label>' +
+                '<select id="modal-prog-day" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none">' + dayOptions + '</select>' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-xs font-bold text-zinc-300 mb-1.5">Séance à planifier</label>' +
+                '<select id="modal-prog-workout" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none">' + workoutOptions + '</select>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" id="modal-prog-confirm" class="w-full py-3 rounded-2xl reborn-pill-active text-xs sm:text-sm font-black uppercase tracking-wider text-white cursor-pointer">' +
+              'Ajouter à mon planning ✓' +
+            '</button>' +
+          '</div>';
+
+        openModal('Organisation REBORN', 'Mon programme personnalisé', html);
+
+        document.getElementById('modal-prog-confirm').addEventListener('click', function () {
+          var chosenDay = document.getElementById('modal-prog-day').value;
+          var chosenIdx = parseInt(document.getElementById('modal-prog-workout').value, 10) || 0;
+          var w = combinedWorkouts[chosenIdx];
+          if (!userWeeklyPlan[chosenDay]) userWeeklyPlan[chosenDay] = [];
+          userWeeklyPlan[chosenDay].push({ id: w.id, title: w.title, duration: w.duration });
+          store.set('sfc_reborn_weekly_plan', userWeeklyPlan);
+          closeModal();
+          renderMainView();
+          showToast('Séance "' + w.title + '" ajoutée le ' + chosenDay + ' !');
+        });
+      }
+
+      /* ==================== MODALE CRÉATION DE SÉANCE SUR-MESURE ==================== */
+      function openCreateCustomWorkoutModal() {
+        var html = '' +
+          '<div class="space-y-4">' +
+            '<div>' +
+              '<label class="block text-xs font-bold text-zinc-300 mb-1.5">Titre de ta séance</label>' +
+              '<input type="text" id="custom-w-title" placeholder="Ex : Circuit Abdos & Cardio Maison" class="w-full px-4 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3">' +
+              '<div>' +
+                '<label class="block text-xs font-bold text-zinc-300 mb-1.5">Durée estimée</label>' +
+                '<input type="text" id="custom-w-duration" value="30 min" class="w-full px-4 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none" />' +
+              '</div>' +
+              '<div>' +
+                '<label class="block text-xs font-bold text-zinc-300 mb-1.5">Niveau</label>' +
+                '<select id="custom-w-level" class="w-full px-4 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none">' +
+                  '<option value="Tous niveaux">Tous niveaux</option>' +
+                  '<option value="Intermédiaire">Intermédiaire</option>' +
+                  '<option value="Dynamique">Dynamique</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-bold text-zinc-300 mb-1.5">Exercices &amp; consignes (1 ligne par exercice)</label>' +
+              '<textarea id="custom-w-steps" rows="4" placeholder="• 40s Squats&#10;• 40s Pompes&#10;• 40s Gainage" class="w-full px-4 py-2.5 rounded-xl bg-[#0E0E13] border border-white/15 text-sm text-white focus:border-sfc-orange focus:outline-none"></textarea>' +
+            '</div>' +
+            '<button type="button" id="custom-w-save" class="w-full py-3 rounded-2xl reborn-pill-active text-xs sm:text-sm font-black uppercase tracking-wider text-white cursor-pointer">' +
+              'Enregistrer ma séance ✓' +
+            '</button>' +
+          '</div>';
+
+        openModal('Séance Personnalisée', 'Créer une nouvelle séance', html);
+
+        document.getElementById('custom-w-save').addEventListener('click', function () {
+          var title = (document.getElementById('custom-w-title').value || '').trim();
+          var duration = (document.getElementById('custom-w-duration').value || '30 min').trim();
+          var level = document.getElementById('custom-w-level').value;
+          var rawSteps = (document.getElementById('custom-w-steps').value || '').trim();
+          if (!title) {
+            showToast('Indique un titre pour ta séance.');
+            return;
+          }
+          var steps = rawSteps
+            ? rawSteps.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)
+            : ['Échauffement 5 min', 'Corps de séance personnalisé 20 min', 'Retour au calme 5 min'];
+
+          userCustomWorkouts.push({
+            id: 'custom-' + Date.now(),
+            tag: 'Séance Perso',
+            duration: duration,
+            level: level,
+            title: title,
+            desc: 'Séance personnalisée créée dans ton espace REBORN.',
+            steps: steps
+          });
+          store.set('sfc_reborn_custom_workouts', userCustomWorkouts);
+          closeModal();
+          renderMainView();
+          showToast('Séance "' + title + '" ajoutée !');
+        });
+      }
+
+      /* ==================== AUDIO SYNTHÉTISÉ DES VAGUES & COHÉRENCE CARDIAQUE ==================== */
+      var waveSoundEnabled = true;
+      var coherenceRunning = false;
+      var coherenceSecondsLeft = 300;
+      var coherenceInterval = null;
+      var audioCtx = null;
+      var waveNoiseNode = null;
+      var waveGainNode = null;
+      var waveLfoInterval = null;
+
+      function startWaveSound() {
+        if (!waveSoundEnabled) return;
+        try {
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          stopWaveSound();
+
+          var bufferSize = audioCtx.sampleRate * 4;
+          var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          var output = noiseBuffer.getChannelData(0);
+          var lastOut = 0.0;
+          for (var i = 0; i < bufferSize; i++) {
+            var white = Math.random() * 2 - 1;
+            output[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = output[i];
+            output[i] *= 2.8;
+          }
+
+          waveNoiseNode = audioCtx.createBufferSource();
+          waveNoiseNode.buffer = noiseBuffer;
+          waveNoiseNode.loop = true;
+
+          var filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 420;
+
+          waveGainNode = audioCtx.createGain();
+          waveGainNode.gain.setValueAtTime(0.03, audioCtx.currentTime);
+
+          waveNoiseNode.connect(filter);
+          filter.connect(waveGainNode);
+          waveGainNode.connect(audioCtx.destination);
+          waveNoiseNode.start();
+
+          var cycleCount = 0;
+          function pulseWave() {
+            if (!audioCtx || !waveGainNode || !coherenceRunning || !waveSoundEnabled) return;
+            var now = audioCtx.currentTime;
+            waveGainNode.gain.cancelScheduledValues(now);
+            waveGainNode.gain.setValueAtTime(0.03, now);
+            waveGainNode.gain.linearRampToValueAtTime(0.20, now + 5.0);
+            waveGainNode.gain.linearRampToValueAtTime(0.03, now + 10.0);
+            cycleCount++;
+          }
+          pulseWave();
+          waveLfoInterval = setInterval(pulseWave, 10000);
+        } catch (e) {}
+      }
+
+      function stopWaveSound() {
+        try {
+          if (waveLfoInterval) {
+            clearInterval(waveLfoInterval);
+            waveLfoInterval = null;
+          }
+          if (waveNoiseNode) {
+            waveNoiseNode.stop();
+            waveNoiseNode.disconnect();
+            waveNoiseNode = null;
+          }
+          if (waveGainNode) {
+            waveGainNode.disconnect();
+            waveGainNode = null;
+          }
+        } catch (e) {}
+      }
+
+      function toggleCoherenceSession() {
+        var btn = document.getElementById('btn-coherence-toggle');
+        var circle = document.getElementById('coherence-circle');
+        var phaseEl = document.getElementById('coherence-phase');
+        var timerEl = document.getElementById('coherence-timer');
+
+        if (coherenceRunning) {
+          coherenceRunning = false;
+          clearInterval(coherenceInterval);
+          stopWaveSound();
+          if (circle) circle.classList.remove('ocean-breathing');
+          if (btn) btn.textContent = '▶ Reprendre la séance';
+          if (phaseEl) phaseEl.textContent = 'En pause';
+          return;
+        }
+
+        coherenceRunning = true;
+        if (coherenceSecondsLeft <= 0) coherenceSecondsLeft = 300;
+        if (btn) btn.textContent = '⏸ Pause';
+        if (circle) circle.classList.add('ocean-breathing');
+        if (waveSoundEnabled) startWaveSound();
+
+        function updateTick() {
+          if (!coherenceRunning) return;
+          var elapsed = 300 - coherenceSecondsLeft;
+          var inCycle = elapsed % 10;
+          if (phaseEl) {
+            phaseEl.textContent = inCycle < 5 ? 'Inspirez (5s)' : 'Expirez (5s)';
+          }
+          var mins = String(Math.floor(coherenceSecondsLeft / 60)).padStart(2, '0');
+          var secs = String(coherenceSecondsLeft % 60).padStart(2, '0');
+          if (timerEl) timerEl.textContent = mins + ':' + secs;
+
+          if (coherenceSecondsLeft <= 0) {
+            coherenceRunning = false;
+            clearInterval(coherenceInterval);
+            stopWaveSound();
+            coherenceSecondsLeft = 300;
+            if (circle) circle.classList.remove('ocean-breathing');
+            if (btn) btn.textContent = '▶ Lancer la séance (5:00)';
+            if (phaseEl) phaseEl.textContent = 'Terminé ✓';
+            if (timerEl) timerEl.textContent = '05:00';
+            showToast('Séance de cohérence cardiaque terminée !');
+            return;
+          }
+          coherenceSecondsLeft--;
+        }
+
+        updateTick();
+        coherenceInterval = setInterval(updateTick, 1000);
+      }
+
+      /* ==================== RENDU GLOBAL & NAVIGATION FLUIDE ==================== */
+      function setActiveNavButton(sectionKey) {
+        currentTab = sectionKey;
+        document.querySelectorAll('.main-nav-btn').forEach(function (btn) {
+          var key = btn.getAttribute('data-nav');
+          if (key === sectionKey) {
+            btn.classList.add('reborn-pill-active');
+            btn.classList.remove('bg-[#17171F]', 'text-zinc-100');
+          } else {
+            btn.classList.remove('reborn-pill-active');
+            btn.classList.add('bg-[#17171F]', 'text-zinc-100');
+          }
+        });
+      }
+
+      function scrollToSection(sectionKey) {
+        setActiveNavButton(sectionKey);
+        var target = document.getElementById('section-' + sectionKey);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function updateActiveSectionOnScroll() {
+        var keys = ['home', 'rules', 'nutrition', 'planning', 'workouts'];
+        var active = null;
+        for (var i = 0; i < keys.length; i++) {
+          var el = document.getElementById('section-' + keys[i]);
+          if (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top <= 220) active = keys[i];
+          }
+        }
+        if (active && active !== currentTab) {
+          setActiveNavButton(active === 'home' ? null : active);
+        }
+      }
+
+      function bindViewEvents() {
+        // Profil centralisé
+        var btnSaveProfile = document.getElementById('btn-save-profile');
+        if (btnSaveProfile) {
+          btnSaveProfile.addEventListener('click', function () {
+            userProfile.gender = document.getElementById('prof-gender').value;
+            userProfile.weight = document.getElementById('prof-weight').value;
+            userProfile.height = document.getElementById('prof-height').value;
+            userProfile.age = document.getElementById('prof-age').value;
+            userProfile.sessionsPerWeek = document.getElementById('prof-sessions').value;
+            userProfile.goal = document.getElementById('prof-goal').value;
+
+            if (!computeProfileNeeds()) {
+              showToast('Renseigne ton poids, ta taille et ton âge pour calculer tes besoins.');
+              return;
+            }
+            focusCentralCard = false;
+            renderMainView();
+            showToast('Tes besoins et macros REBORN ont été synchronisés !');
+          });
+        }
+
+        // Boutons En savoir plus des 8 Règles d'Or
+        document.querySelectorAll('[data-rule-detail]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-rule-detail'), 10);
+            openRuleDetailModal(idx);
+          });
+        });
+
+        // Nutrition : ajuster profil & compteur d'eau
+        var btnNutriProf = document.getElementById('btn-nutri-edit-profile');
+        if (btnNutriProf) {
+          btnNutriProf.addEventListener('click', function () {
+            focusCentralCard = true;
+            renderMainView();
+            scrollToSection('home');
+          });
+        }
+
+        var btnWaterPlus = document.getElementById('btn-water-plus');
+        if (btnWaterPlus) {
+          btnWaterPlus.addEventListener('click', function () {
+            userProfile.waterCount = (userProfile.waterCount || 0) + 1;
+            store.set('sfc_reborn_profile', userProfile);
+            renderMainView();
+          });
+        }
+
+        var btnWaterMinus = document.getElementById('btn-water-minus');
+        if (btnWaterMinus) {
+          btnWaterMinus.addEventListener('click', function () {
+            userProfile.waterCount = Math.max(0, (userProfile.waterCount || 0) - 1);
+            store.set('sfc_reborn_profile', userProfile);
+            renderMainView();
+          });
+        }
+
+        // Planning hebdomadaire
+        var btnFullProg = document.getElementById('btn-open-full-program');
+        if (btnFullProg) {
+          btnFullProg.addEventListener('click', function () {
+            openProgramWeekModal('Lundi');
+          });
+        }
+
+        document.querySelectorAll('[data-open-program-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openProgramWeekModal(btn.getAttribute('data-open-program-day'));
+          });
+        });
+
+        document.querySelectorAll('[data-del-plan-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var day = btn.getAttribute('data-del-plan-day');
+            var idx = parseInt(btn.getAttribute('data-del-plan-idx'), 10);
+            if (userWeeklyPlan[day]) {
+              userWeeklyPlan[day].splice(idx, 1);
+              store.set('sfc_reborn_weekly_plan', userWeeklyPlan);
+              renderMainView();
+              showToast('Séance retirée du ' + day + '.');
+            }
+          });
+        });
+
+        // Cohérence cardiaque & bouton Son des vagues ON/OFF
+        var btnCoherence = document.getElementById('btn-coherence-toggle');
+        if (btnCoherence) {
+          btnCoherence.addEventListener('click', toggleCoherenceSession);
+        }
+
+        var btnWaveSound = document.getElementById('btn-wave-sound-toggle');
+        if (btnWaveSound) {
+          btnWaveSound.textContent = waveSoundEnabled ? '🌊 Son des vagues : ON' : '🔇 Son des vagues : OFF';
+          btnWaveSound.addEventListener('click', function () {
+            waveSoundEnabled = !waveSoundEnabled;
+            btnWaveSound.textContent = waveSoundEnabled ? '🌊 Son des vagues : ON' : '🔇 Son des vagues : OFF';
+            if (waveSoundEnabled) {
+              if (coherenceRunning) startWaveSound();
+              showToast('Son des vagues activé (ON).');
+            } else {
+              stopWaveSound();
+              showToast('Son des vagues coupé (OFF).');
+            }
+          });
+        }
+
+        // Catalogue des séances
+        var combinedWorkouts = ALL_WORKOUTS.concat(userCustomWorkouts);
+        document.querySelectorAll('[data-view-workout]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-view-workout'), 10);
+            var w = combinedWorkouts[idx];
+            if (!w) return;
+            var stepsHtml = w.steps.map(function (st) {
+              return '<li class="p-3 rounded-xl bg-[#0E0E13] border border-white/10 text-xs sm:text-sm text-zinc-200">' + st + '</li>';
+            }).join('');
+            openModal(w.tag + ' • ' + w.duration, w.title, '<p class="text-xs sm:text-sm text-zinc-300">' + w.desc + '</p><ul class="space-y-2 mt-3">' + stepsHtml + '</ul>');
+          });
+        });
+
+        document.querySelectorAll('[data-plan-workout-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-plan-workout-idx'), 10);
+            openProgramWeekModal('Lundi');
+            var sel = document.getElementById('modal-prog-workout');
+            if (sel) sel.value = String(idx);
+          });
+        });
+
+        var btnCreateCustom = document.getElementById('btn-create-custom-workout');
+        if (btnCreateCustom) {
+          btnCreateCustom.addEventListener('click', openCreateCustomWorkoutModal);
+        }
+
+        var btnWorkoutsProg = document.getElementById('btn-workouts-program-modal');
+        if (btnWorkoutsProg) {
+          btnWorkoutsProg.addEventListener('click', function () {
+            openProgramWeekModal('Lundi');
+          });
+        }
+      }
+
+      function renderMainView() {
+        var container = document.getElementById('view-container');
+        if (!container) return;
+        container.innerHTML =
+          renderWelcomeDashboard() +
+          renderRulesTab() +
+          renderNutritionTab() +
+          renderPlanningTab() +
+          renderWorkoutsTab();
+        bindViewEvents();
+      }
+
+      /* ==================== GESTION DE L'AUTHENTIFICATION & INITIALISATION ==================== */
+      function enterApp(userObj) {
+        currentUser = userObj;
+        store.set('sfc_reborn_session', currentUser);
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        document.getElementById('display-member-name').textContent = currentUser.name || 'Membre';
+
+        var coachLogoBtn = document.getElementById('btn-coach-logo-manager');
+        if (coachLogoBtn) {
+          if (currentUser.isAdmin) coachLogoBtn.classList.remove('hidden');
+          else coachLogoBtn.classList.add('hidden');
+        }
+
+        applyLockedLogo();
+        renderMainView();
+      }
+
+      function logoutApp() {
+        coherenceRunning = false;
+        clearInterval(coherenceInterval);
+        stopWaveSound();
+        currentUser = { loggedIn: false, name: '', isAdmin: false };
+        store.set('sfc_reborn_session', currentUser);
+        document.getElementById('main-app').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        applyLockedLogo();
+      }
+
+      function setupAuthEvents() {
+        var tabLogin = document.getElementById('auth-tab-login');
+        var tabReg = document.getElementById('auth-tab-register');
+        var tabAdmin = document.getElementById('auth-tab-admin');
+        var panelLogin = document.getElementById('auth-panel-login');
+        var panelReg = document.getElementById('auth-panel-register');
+        var panelAdmin = document.getElementById('auth-panel-admin');
+
+        function switchAuthTab(mode) {
+          [tabLogin, tabReg, tabAdmin].forEach(function (t) {
+            t.classList.remove('reborn-pill-active');
+            t.classList.add('text-zinc-400');
+          });
+          [panelLogin, panelReg, panelAdmin].forEach(function (p) { p.classList.add('hidden'); });
+
+          if (mode === 'login') {
+            tabLogin.classList.add('reborn-pill-active');
+            tabLogin.classList.remove('text-zinc-400');
+            panelLogin.classList.remove('hidden');
+          } else if (mode === 'register') {
+            tabReg.classList.add('reborn-pill-active');
+            tabReg.classList.remove('text-zinc-400');
+            panelReg.classList.remove('hidden');
+          } else {
+            tabAdmin.classList.add('reborn-pill-active');
+            tabAdmin.classList.remove('text-zinc-400');
+            panelAdmin.classList.remove('hidden');
+          }
+        }
+
+        tabLogin.addEventListener('click', function () { switchAuthTab('login'); });
+        tabReg.addEventListener('click', function () { switchAuthTab('register'); });
+        tabAdmin.addEventListener('click', function () { switchAuthTab('admin'); });
+
+        document.getElementById('btn-login-submit').addEventListener('click', function () {
+          var idVal = (document.getElementById('login-id').value || '').trim();
+          var firstName = idVal ? idVal.split('@')[0] : 'Membre';
+          firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
+          enterApp({ loggedIn: true, name: firstName, isAdmin: false });
+        });
+
+        document.getElementById('btn-register-submit').addEventListener('click', function () {
+          var fn = (document.getElementById('reg-fn').value || '').trim() || 'Membre';
+          var ln = (document.getElementById('reg-ln').value || '').trim();
+          var mail = (document.getElementById('reg-mail').value || '').trim();
+          membersDB.push({ fn: fn, ln: ln, mail: mail });
+          store.set('sfc_reborn_members', membersDB);
+          enterApp({ loggedIn: true, name: fn, isAdmin: false });
+        });
+
+        document.getElementById('btn-admin-submit').addEventListener('click', function () {
+          var code = (document.getElementById('admin-pass').value || '').trim();
+          if (code !== '2026') {
+            showToast('Code Coach incorrect (indice : 2026).');
+            return;
+          }
+          enterApp({ loggedIn: true, name: 'Stéphane', isAdmin: true });
+        });
+
+        // Sélection photo de profil depuis l'album (écran de connexion + en-tête)
+        var fileInput = document.getElementById('coach-logo-file-input');
+        var authLogoBox = document.getElementById('auth-logo-box');
+        var headerLogoBox = document.getElementById('header-logo-box');
+        var coachLogoBtn = document.getElementById('btn-coach-logo-manager');
+
+        function triggerAlbumPicker() {
+          if (fileInput) fileInput.click();
+        }
+
+        function handleLogoBoxClick() {
+          if (lockedCoachLogo) {
+            openLogoAdjustModal();
+          } else {
+            triggerAlbumPicker();
+          }
+        }
+
+        if (authLogoBox) authLogoBox.addEventListener('click', handleLogoBoxClick);
+        if (headerLogoBox) headerLogoBox.addEventListener('click', handleLogoBoxClick);
+        if (coachLogoBtn) coachLogoBtn.addEventListener('click', triggerAlbumPicker);
+
+        if (fileInput) {
+          fileInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              lockedCoachLogo = ev.target.result;
+              logoTransform = { zoom: 1, x: 0, y: 0 };
+              store.set('sfc_reborn_locked_logo', lockedCoachLogo);
+              store.set('sfc_reborn_logo_transform', logoTransform);
+              applyLockedLogo();
+              openLogoAdjustModal();
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+          });
+        }
+      }
+
+      // Initialisation globale
+      window.addEventListener('DOMContentLoaded', function () {
+        setupAuthEvents();
+        applyLockedLogo();
+
+        document.getElementById('btn-top-logout').addEventListener('click', logoutApp);
+        document.getElementById('btn-brand-home').addEventListener('click', function () {
+          scrollToSection('home');
+        });
+
+        document.querySelectorAll('.main-nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            scrollToSection(btn.getAttribute('data-nav'));
+          });
+        });
+
+        var quickMenu = document.getElementById('header-quick-menu');
+        if (quickMenu) {
+          quickMenu.addEventListener('change', function () {
+            if (quickMenu.value) {
+              scrollToSection(quickMenu.value);
+              quickMenu.value = '';
+            }
+          });
+        }
+
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('app-modal').addEventListener('click', function (e) {
+          if (e.target === this) closeModal();
+        });
+
+        window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
+
+        if (currentUser && currentUser.loggedIn) {
+          enterApp(currentUser);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```
